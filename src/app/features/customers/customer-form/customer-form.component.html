@@ -1,0 +1,108 @@
+<form [formGroup]="customerForm" (ngSubmit)="saveCustomer()">
+
+  <mat-form-field appearance="outline">
+    <mat-label>First Name</mat-label>
+
+    <input matInput formControlName="firstName">
+    <mat-error *ngIf="customerForm.controls.firstName.hasError('required')">
+      First name is required.
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Last Name</mat-label>
+
+    <input matInput formControlName="lastName">
+    <mat-error *ngIf="customerForm.controls.lastName.hasError('required')">
+      Last name is required.
+    </mat-error>
+  </mat-form-field>
+
+  <div *ngIf="nationalityResults.length > 0">
+
+    <h3>Nationality Predictions</h3>
+
+    <button type="button" *ngFor="let result of nationalityResults" (click)="selectNationality(result)">
+
+      {{ result.flag }}
+
+      {{ result.countryName }}
+
+      {{ result.probability * 100 | number:'1.0-2' }}%
+
+    </button>
+
+  </div>
+  <div *ngIf="universities.length > 0">
+
+    <h3>Select University</h3>
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>University</mat-label>
+
+      <mat-select (selectionChange)="selectUniversity($event.value)">
+
+        <mat-option *ngFor="let university of universities" [value]="university">
+          {{ university.name }}
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+    <div *ngIf="selectedUniversity">
+
+      <strong>University website:</strong>
+
+      <a [href]="selectedUniversity.web_pages[0]" target="_blank" rel="noopener noreferrer">
+        {{ selectedUniversity.web_pages[0] }}
+      </a>
+
+    </div>
+
+  </div>
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+
+    <input matInput type="email" formControlName="email">
+    <mat-error *ngIf="customerForm.controls.email.hasError('required')">
+      Email is required.
+    </mat-error>
+
+    <mat-error *ngIf="customerForm.controls.email.hasError('email')">
+      Enter a valid email address.
+    </mat-error>
+  </mat-form-field>
+
+  <mat-error *ngIf="customerForm.controls.phone.hasError('required')">
+    Phone number is required.
+  </mat-error>
+
+  <mat-error *ngIf="customerForm.controls.phone.hasError('pattern')">
+    Enter a valid phone number.
+  </mat-error>
+  <mat-form-field appearance="outline">
+
+    <mat-label>Date of Birth</mat-label>
+
+    <input matInput type="date" formControlName="dateOfBirth">
+
+    <mat-error *ngIf="
+      customerForm.controls.dateOfBirth.hasError('required')
+    ">
+      Date of birth is required.
+    </mat-error>
+
+    <mat-error *ngIf="
+      customerForm.controls.dateOfBirth.hasError('under18')
+    ">
+      Customer must be at least 18 years old.
+    </mat-error>
+
+  </mat-form-field>
+  <button mat-raised-button type="button" (click)="saveCustomer()" [disabled]="customerForm.invalid">
+    Save Customer
+  </button>
+
+</form>
