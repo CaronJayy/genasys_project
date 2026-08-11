@@ -27,7 +27,7 @@ import { UniversityService } from '../../../core/services/university.service';
 import { University } from '../../../core/models/university.model';
 import { MatSelectModule } from '@angular/material/select';
 import { CountryService } from '../../../core/services/country.service';
-
+import {MatCardModule} from '@angular/material/card';
 interface NationalityResult extends NationalityPrediction {
   countryName: string;
   flag: string;
@@ -42,8 +42,9 @@ interface NationalityResult extends NationalityPrediction {
     DecimalPipe,
     CommonModule,
     MatInputModule,
-    MatSelectModule
-  ],
+    MatSelectModule,
+    MatCardModule
+],
   templateUrl: './customer-form.component.html',
   styleUrl: './customer-form.component.css'
 })

@@ -1,0 +1,57 @@
+.page {
+  padding: 8px 0 40px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.page-header p {
+  margin: 6px 0 0;
+  color: #6b7280;
+}
+
+.table-card {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.table-toolbar {
+  padding: 20px 20px 4px;
+}
+
+.table-toolbar mat-form-field {
+  width: 350px;
+  max-width: 100%;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+th.mat-mdc-header-cell {
+  font-weight: 600;
+}
+
+td.mat-mdc-cell,
+th.mat-mdc-header-cell {
+  padding: 16px;
+}
+
+tr.mat-mdc-row:hover {
+  background: #f8fafc;
+}

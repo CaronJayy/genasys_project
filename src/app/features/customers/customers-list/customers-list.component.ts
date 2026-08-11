@@ -11,6 +11,7 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { loadCustomers} from '../../../store/customers/customer.actions';
 import {  selectCustomers} from '../../../store/customers/customer.selectors';
+import {MatCardModule} from '@angular/material/card';
 import {  deleteCustomer as deleteCustomerAction} from '../../../store/customers/customer.actions';
 @Component({
   selector: 'app-customers-list',
@@ -22,6 +23,7 @@ import {  deleteCustomer as deleteCustomerAction} from '../../../store/customers
     MatSortModule,
     MatButtonModule,
     RouterLink,
+    MatCardModule
   ],
   templateUrl: './customers-list.component.html',
   styleUrl: './customers-list.component.css'
